@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Clinical Mission | RescueLink AMS{% endblock %}
+
+<!-- Core Layout Injection -->
+{% block content %}
+<div class="space-y-20 my-6">
+
+    <!-- SPLIT MISSION BLOCK -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center bg-white rounded-3xl p-8 lg:p-12 border border-slate-200/80 shadow-sm">
+        <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-50 border border-sky-100 text-[11px] font-bold uppercase tracking-wider text-sky-700">
+                System History & Evolution
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                Bridging the Gap Between <span class="text-sky-600">Transit & Triage</span>
+            </h1>
+            <p class="text-sm text-slate-600 leading-relaxed font-medium">
+                Founded by emergency medicine physicians and network infrastructure engineers, RescueLink AMS addresses critical communication latencies within urban healthcare distribution systems. We believe structured, instantaneous patient metrics save lives.
+            </p>
+            <p class="text-sm text-slate-600 leading-relaxed font-medium">
+                Our ecosystem handles high-throughput routing algorithms that constantly evaluate destination capacities, trauma suite workloads, and regional ambulance distribution vectors to eliminate intake blockages.
+            </p>
+        </div>
+        
+        <div class="lg:col-span-5">
+            <div class="border border-slate-200 p-2 bg-slate-50 rounded-2xl shadow-inner">
+                <img src="{% static 'images\pexels-rdne-6519848.jpg' %}" alt="Modern clinical emergency hospital architecture exterior glass panels" class="w-full h-[300px] object-cover rounded-xl shadow-sm" />
+            </div>
+        </div>
+    </section>
+
+    <!-- GUIDING PRINCIPLES MATRIX -->
+    <section class="space-y-12">
+        <div class="text-center space-y-2">
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Our Core Clinical Commitments</h2>
+            <p class="text-xs text-slate-500 max-w-sm mx-auto">Engineered to strictly support clinical teams working under intense operational stress.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600 font-bold text-sm">01</div>
+                <h3 class="text-base font-bold text-slate-900">Zero-Latency Operations</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">System architecture optimization loops ensure patient vitals route instantly to waiting surgical coordinates.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">02</div>
+                <h3 class="text-base font-bold text-slate-900">Physician-Led Security</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">Absolute clinical validation protects health registries, verifying telemetry arrays comply fully with current regulatory controls.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 font-bold text-sm">03</div>
+                <h3 class="text-base font-bold text-slate-900">Scalable Regional Intertwine</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">Dynamic data pipes link independent municipal agencies, private clinics, and rural hospital nodes efficiently.</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

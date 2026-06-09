@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Logistics & System Capabilities | RescueLink AMS{% endblock %}
+
+{% block content %}
+<div class="space-y-20 my-6">
+
+    <!-- HEADER BLOCK -->
+    <section class="text-center max-w-2xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+            Enterprise Telemetry Specifications
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+            Integrated   <span class="text-sky-600">Emergency Modules</span>
+        </h1>
+        <p class="text-sm text-slate-600 leading-relaxed font-medium">
+            Deploy specialized tracking nodes across dispatch centers, critical emergency vehicles, and triage receptions to capture unified data points effortlessly.
+        </p>
+    </section>
+
+    <!-- CORE CAPABILITIES GRID -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Capability Module 1 -->
+        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+            <div class="p-6 space-y-4">
+                <div class="h-44 bg-slate-100 rounded-xl overflow-hidden border border-slate-200/60 relative">
+                    <img src="{% static 'images\pexels-rdne-6520133.jpg' %}" alt="Emergency technicians deploying mechanical telemetry monitors near rescue vehicle" class="w-full h-full object-cover" />
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Dynamic EMS Allocation</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Automated navigation engine matching incoming trauma criteria directly to proximate rolling ambulance units containing specific equipment profiles.
+                </p>
+            </div>
+            <div class="p-6 bg-slate-50 border-t border-slate-100">
+                <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">Core Telemetry Module</span>
+            </div>
+        </div>
+
+        <!-- Capability Module 2 -->
+        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+            <div class="p-6 space-y-4">
+                <div class="h-44 bg-slate-100 rounded-xl overflow-hidden border border-slate-200/60 relative">
+                    <img src="{% static 'images\pexels-lucas-guimaraes-bueno-258458556-12599544.jpg' %}" alt="Clinical workers using hospital management dashboard interfaces at communication hub desk" class="w-full h-full object-cover" />
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Live Hospital Intake Coordination</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Provides charge nurses with real-time ETA countdowns, streaming patient vitals, and field diagnostic reports well ahead of bay arrivals.
+                </p>
+            </div>
+            <div class="p-6 bg-slate-50 border-t border-slate-100">
+                <span class="text-[10px] font-black uppercase tracking-wider text-sky-600">Advanced Tier Integration</span>
+            </div>
+        </div>
+
+        <!-- Capability Module 3 -->
+        
+
+<div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+            <div class="p-6 space-y-4">
+                <div class="h-44 bg-slate-100 rounded-xl overflow-hidden border border-slate-200/60 relative">
+                    <img src="{% static 'images\pexels-cookiecutter-37605911.jpg' %}" alt="Clinical workers using hospital management dashboard interfaces at communication hub desk" class="w-full h-full object-cover" />
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Redundant Network Fallbacks</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Maintains strict architectural integrity during severe municipal power disruptions or network grid updates using distributed backup routing tables.
+                </p>
+            </div>
+            <div class="p-6 bg-slate-50 border-t border-slate-100">
+                <span class="text-[10px] font-black uppercase tracking-wider text-emerald-600">GLOBAL STRUCTURAL SECURITY</span>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

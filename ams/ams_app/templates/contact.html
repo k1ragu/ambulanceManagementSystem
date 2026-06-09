@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block title %}Medical Support Desk | RescueLink AMS{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 min-h-[85vh] flex items-center justify-center relative">
+    
+    <!-- Background Clinical Blur Glows -->
+    <div class="absolute top-1/3 left-1/4 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-1/3 right-1/4 w-80 h-80 bg-teal-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Main Grid Matrix Split -->
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+        
+        <!-- LEFT SIDE: CSS Smartphone Mockup Showing Home Page UI -->
+        <div class="lg:col-span-5 flex justify-center items-center">
+            <!-- Smartphone Body Structure -->
+            <div class="relative mx-auto border-[10px] border-slate-900 bg-slate-950 rounded-[40px] shadow-2xl h-[580px] w-[275px] flex flex-col overflow-hidden ring-4 ring-slate-900/10">
+                
+                <!-- Dynamic Speaker Island Notch -->
+                <div class="absolute top-0 inset-x-0 h-5 bg-slate-900 rounded-b-2xl z-50 flex items-center justify-center">
+                    <div class="w-12 h-3 bg-black rounded-full mb-1"></div>
+                </div>
+
+                <!-- Internal Simulated Live System Screen -->
+                <div class="flex-1 bg-slate-50 overflow-y-auto p-3 pt-7 space-y-4 font-sans select-none scrollbar-none">
+                    
+                    <!-- App Status Header Top Bar -->
+                    <div class="flex justify-between items-center bg-white p-2 rounded-xl border border-slate-200 shadow-sm">
+                        <span class="text-[9px] font-black tracking-tight text-emerald-600 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> RESCUELINK
+                        </span>
+                        <span class="text-[8px] bg-slate-900 text-white rounded px-1.5 py-0.5 font-bold">AMS CORE v1.0</span>
+                    </div>
+
+                    <!-- App Home Hero Banner -->
+                    <div class="bg-gradient-to-br from-slate-950 to-emerald-950 text-white p-4 rounded-2xl relative overflow-hidden space-y-1.5">
+                        <div class="text-[8px] uppercase tracking-widest text-emerald-400 font-bold">Emergency Dispatch</div>
+                        <h2 class="text-xs font-black leading-tight">Optimizing Ambulance Triage Matrix</h2>
+                        <div class="w-10 h-0.5 bg-emerald-500 my-1"></div>
+                        <p class="text-[8px] text-slate-400 leading-normal">Real-time telemetry and clinical data pipes routing directly to localized hospital hubs.</p>
+                    </div>
+
+                    <!-- Live Grid Infrastructure Metrics Counters -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 shadow-sm text-center">
+                            <div class="text-[14px] font-black text-slate-900">42</div>
+                            <div class="text-[8px] text-slate-400 font-bold uppercase tracking-wide">Active Fleet</div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 shadow-sm text-center">
+                            <div class="text-[14px] font-black text-emerald-600">0.8s</div>
+                            <div class="text-[8px] text-slate-400 font-bold uppercase tracking-wide">Sync Latency</div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Medical Hub Status Feeds -->
+                    <div class="space-y-1.5">
+                        <div class="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-1">Live Routing Registry</div>
+                        
+                        <!-- Block 1 -->
+                        <div class="bg-white p-2 rounded-xl border border-slate-200 flex items-center justify-between shadow-sm">
+                            <div class="flex items-center gap-2">
+                                <div class="w-6 h-6 bg-emerald-50 rounded-lg flex items-center justify-center text-xs border border-emerald-100">🏥</div>
+                                <div>
+                                    <div class="text-[9px] font-bold text-slate-800">Central Trauma Hub</div>
+                                    <div class="text-[7px] text-slate-400">Metropolis Center • Zone A</div>
+                                </div>
+                            </div>
+                            <span class="text-[7px] bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded font-black border border-emerald-100">STABLE</span>
+                        </div>
+                        
+                        <!-- Block 2 -->
+                        <div class="bg-white p-2 rounded-xl border border-slate-200 flex items-center justify-between shadow-sm">
+                            <div class="flex items-center gap-2">
+                                <div class="w-6 h-6 bg-amber-50 rounded-lg flex items-center justify-center text-xs border border-amber-100">🚑</div>
+                                <div>
+                                    <div class="text-[9px] font-bold text-slate-800">Unit-12 Triage Log</div>
+                                    <div class="text-[7px] text-slate-400">En-Route • Cardiac Priority</div>
+                                </div>
+                            </div>
+                            <span class="text-[7px] bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded font-black border border-amber-100">TRANSIT</span>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <!-- Bottom Soft Home Indicator Bar -->
+                <div class="h-4 bg-slate-950 flex items-center justify-center pb-1">
+                    <div class="w-20 h-1 bg-slate-800 rounded-full"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: Symmetrical Clinical Registration Form Terminal -->
+        <div class="lg:col-span-7 flex flex-col justify-center">
+            
+            <!-- Context Layout Top Header -->
+            <div class="mb-6 lg:text-left text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950 text-emerald-400 text-[10px] font-black uppercase tracking-widest mb-3 shadow-sm border border-emerald-800/30">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    Secure Terminal Endpoint
+                </div>
+                <h1 class="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
+                    System  <span class="text-sky-600">Support Desk</span>
+                </h1>
+                <p class="mt-1.5 text-xs text-slate-500 max-w-md leading-relaxed">
+                    Submit active operational logs, hardware tickets, or registry inquiries directly to our administrative dashboard ledger.
+                </p>
+            </div>
+
+            <!-- Django Message Ingestion Core (Confirmation System View) -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="bg-white border border-emerald-500/30 shadow-xl rounded-2xl p-8 text-center space-y-5 animate-fade-in">
+                        <div class="w-12 h-12 bg-emerald-50 border border-emerald-200 text-emerald-600 rounded-full flex items-center justify-center text-xl mx-auto font-black shadow-inner">
+                            ✓
+                        </div>
+                        <div class="space-y-1.5">
+                            <h2 class="text-base font-black text-slate-900 tracking-tight">Transmission Logged Successfully</h2>
+                            <p class="text-xs text-slate-500 leading-relaxed max-w-md mx-auto">
+                                {{ message }}
+                            </p>
+                        </div>
+                        <div class="inline-flex items-center gap-1.5 text-[9px] font-mono font-bold tracking-wider text-emerald-700 bg-emerald-50/60 border border-emerald-100/80 rounded-md py-1.5 px-3">
+                            STATUS: SECURE_DELIVERY_CONFIRMED
+                        </div>
+                        <div class="pt-1 block">
+                            <a href="{% url 'contact' %}" class="inline-block bg-slate-900 hover:bg-slate-800 text-white rounded-full px-5 py-2 text-xs font-black uppercase tracking-wider transition-all shadow-sm">
+                                Open New Ticket
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                
+                <!-- Clinical Form Layout Wrapper -->
+                <div class="bg-white/90 backdrop-blur-xl border border-slate-200 shadow-xl rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500"></div>
+
+                    <form method="POST" action="{% url 'contact' %}" class="space-y-4">
+                        {% csrf_token %}
+                        
+                        <!-- Twin Input Rows -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="space-y-1">
+                                <label for="name" class="block text-[10px] font-black uppercase tracking-wider text-dark ml-0.5">Full Identity</label>
+                                <input type="text" name="name" id="name" required
+                                    class="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all placeholder:text-slate-300"
+                                    placeholder="Dr. Jordan Walker">
+                            </div>
+                            
+                            <div class="space-y-1">
+                                <label for="email" class="block text-[10px] font-black uppercase tracking-wider text-dark ml-0.5">Secure Email</label>
+                                <input type="email" name="email" id="email" required
+                                    class="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all placeholder:text-slate-300"
+                                    placeholder="j.walker@hospital.org">
+                            </div>
+                        </div>
+
+                        <!-- Subject -->
+                        <div class="space-y-1">
+                            <label for="subject" class="block text-[10px] font-black uppercase tracking-wider text-dark ml-0.5">Department Classification</label>
+                            <input type="text" name="subject" id="subject" required
+                                class="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all placeholder:text-slate-300"
+                                placeholder="e.g., Fleet Logistics, System Bug, Admin Clearance">
+                        </div>
+
+                        <!-- Textarea Area -->
+                        <div class="space-y-1">
+                            <label for="message" class="block text-[10px] font-black uppercase tracking-wider text-dark ml-0.5">Case Notes / Description</label>
+                            <textarea name="message" id="message" rows="4" required
+                                class="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all placeholder:text-slate-300 resize-none"
+                                placeholder="Detail logs or structural notes here..."></textarea>
+                        </div>
+
+                        <!-- Centered Form Controls Submits -->
+                        <div class="pt-2 flex flex-col items-center">
+                            <button type="submit" 
+                                class="w-full sm:w-auto min-w-[180px] bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-full py-2.5 px-6 text-xs font-black uppercase tracking-widest focus:outline-none focus:ring-4 focus:ring-emerald-500/10 active:scale-[0.99] transition-all shadow-md shadow-emerald-600/5">
+                                Transmit Records ⚕️
+                            </button>
+                            
+                            <span class="text-[9px] text-slate-400 font-bold mt-4 text-center block tracking-wide">
+                                🔒 PRIVACY ADVISORY: ENCRYPTED DATA TRANSFER TUNNEL ACTIVE TO DJANGO ADMIN DB.
+                            </span>
+                        </div>
+                    </form>
+                </div>
+            {% endif %}
+            
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}RescueLink AMS{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    backdropBlur: {
+                        xs: '2px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+        /* Lock down clean clinical sans typography throughout the node tree */
+        body, h1, h2, h3, h4, p, a, span, button {
+            font-family: 'Inter', 'Samsung Sans', -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="text-slate-900 flex flex-col justify-between min-h-screen antialiased">
+
+    <header class="fixed top-0 left-0 right-0 z-50 flex justify-center p-6">
+        <nav class="w-full max-w-6xl bg-white/80 backdrop-blur-2xl border border-slate-200 rounded-full shadow-lg px-8 py-3.5 flex items-center justify-between transition-all duration-300 hover:border-slate-300">
+            
+            <a href="{% url 'home' %}" class="flex items-center gap-2 group">
+                <span class="text-lg font-black tracking-wider bg-gradient-to-r from-slate-900 via-slate-800 to-sky-700 bg-clip-text text-transparent">
+                    RescueLink<span class="text-white font-black text-sm tracking-tight ml-0.5 bg-sky-600 px-2.5 py-0.5 rounded-full shadow-sm shadow-sky-600/10">AMS</span>
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-1">
+                <a href="{% url 'home' %}" 
+                   class="px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition 
+                   {% if request.resolver_match.url_name == 'home' %} text-sky-600 bg-sky-50 border border-sky-100 {% else %} text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 {% endif %}">
+                    Home
+                </a>
+                
+                <a href="{% url 'about' %}" 
+                   class="px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition 
+                   {% if request.resolver_match.url_name == 'about' %} text-sky-600 bg-sky-50 border border-sky-100 {% else %} text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 {% endif %}">
+                    About
+                </a>
+                
+                <a href="{% url 'services' %}" 
+                   class="px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition 
+                   {% if request.resolver_match.url_name == 'services' %} text-sky-600 bg-sky-50 border border-sky-100 {% else %} text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 {% endif %}">
+                    Services
+                </a>
+                
+                <a href="{% url 'contact' %}" 
+                   class="px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition 
+                   {% if request.resolver_match.url_name == 'contact' %} text-sky-600 bg-sky-50 border border-sky-100 {% else %} text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 {% endif %}">
+                    Contact
+                </a>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-2 border-l border-slate-200 pl-4">
+                <a href="{% url 'donate' %}" 
+                   class="px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest transition ring-1 ring-emerald-200/60
+                   {% if request.resolver_match.url_name == 'donate' %} bg-emerald-600 text-white ring-emerald-500 {% else %} bg-emerald-50 text-emerald-600 hover:bg-emerald-100 {% endif %}">
+                    Donate 🚑
+                </a>
+
+                {% if user.is_authenticated %}
+                    <span class="text-xs font-bold text-slate-700 px-2">
+                        Welcome, <span class="text-sky-600">@{{ user.username }}</span>
+                    </span>
+                    <a href="{% url 'logout' %}" class="px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider text-slate-500 bg-slate-100 hover:bg-slate-200 hover:text-rose-600 transition">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}" 
+                       class="px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition border
+                       {% if request.resolver_match.url_name == 'login' %} bg-slate-100 text-slate-900 border-slate-300 {% else %} text-slate-600 border-slate-200 hover:text-slate-900 hover:bg-slate-50 {% endif %}">
+                        Login
+                    </a>
+                    
+                    <a href="{% url 'register' %}" 
+                       class="px-5 py-2 rounded-full text-xs font-black uppercase tracking-widest transition shadow-md
+                       {% if request.resolver_match.url_name == 'register' %} bg-sky-700 text-white {% else %} bg-sky-600 text-white hover:bg-sky-700 {% endif %}">
+                        Register
+                    </a>
+                {% endif %}
+            </div>
+
+            <button id="mobile-menu-btn" class="md:hidden text-slate-500 hover:text-slate-900 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden absolute top-24 left-6 right-6 bg-white/95 backdrop-blur-2xl border border-slate-200 rounded-3xl p-6 flex flex-col space-y-2 shadow-xl md:hidden">
+            <a href="{% url 'home' %}" class="px-4 py-2.5 text-xs font-black uppercase tracking-wider rounded-full transition {% if request.resolver_match.url_name == 'home' %} text-sky-600 bg-sky-50 {% else %} text-slate-500 hover:text-slate-900 {% endif %}">Home</a>
+            <a href="{% url 'about' %}" class="px-4 py-2.5 text-xs font-black uppercase tracking-wider rounded-full transition {% if request.resolver_match.url_name == 'about' %} text-sky-600 bg-sky-50 {% else %} text-slate-500 hover:text-slate-900 {% endif %}">About</a>
+            <a href="{% url 'services' %}" class="px-4 py-2.5 text-xs font-black uppercase tracking-wider rounded-full transition {% if request.resolver_match.url_name == 'services' %} text-sky-600 bg-sky-50 {% else %} text-slate-500 hover:text-slate-900 {% endif %}">Services</a>
+            <a href="{% url 'contact' %}" class="px-4 py-2.5 text-xs font-black uppercase tracking-wider rounded-full transition {% if request.resolver_match.url_name == 'contact' %} text-sky-600 bg-sky-50 {% else %} text-slate-500 hover:text-slate-900 {% endif %}">Contact</a>
+            
+            <div class="h-px bg-slate-200 my-2"></div>
+            
+            <a href="{% url 'donate' %}" class="px-4 py-3 text-xs font-black uppercase tracking-widest rounded-full text-center transition {% if request.resolver_match.url_name == 'donate' %} bg-emerald-600 text-white {% else %} bg-emerald-50 text-emerald-600 border border-emerald-200 {% endif %}">Donate 🚑</a>
+            
+            {% if user.is_authenticated %}
+                <div class="text-center py-2 text-xs font-bold text-slate-700">
+                    Welcome, <span class="text-sky-600">@{{ user.username }}</span>
+                </div>
+                <a href="{% url 'logout' %}" class="px-4 py-3 text-xs font-black uppercase tracking-wider rounded-full bg-slate-100 text-rose-600 text-center transition">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="px-4 py-3 text-xs font-black uppercase tracking-wider text-center rounded-full transition {% if request.resolver_match.url_name == 'login' %} bg-slate-100 text-slate-900 {% else %} text-slate-500 hover:text-slate-900 {% endif %}">Login</a>
+                <a href="{% url 'register' %}" class="px-4 py-3 text-xs rounded-full bg-sky-600 text-white text-center font-black uppercase tracking-widest transition">Register</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="flex-grow pt-32 pb-16 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- FOOTER SECTION WITH UPDATED HIGH-FIDELITY MEDICAL THEMED SOCIAL ICONS -->
+    <footer class="border-t border-slate-200 bg-white/75 backdrop-blur-md w-full py-8 mt-auto">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+            
+            <div class="text-center sm:text-left">
+                <a href="{% url 'home' %}" class="text-xs font-black tracking-wider text-slate-900 uppercase hover:opacity-80 transition">
+                    RescueLink<span class="text-slate-400 ml-0.5">AMS</span>
+                </a>
+                <p class="text-[11px] text-slate-500 mt-1">
+                    Created in <span class="font-semibold text-slate-700">2026</span> by <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="font-bold text-slate-800 hover:underline">Trevon Maina Kiragu</a>
+                </p>
+            </div>
+
+            <!-- SVG Media Icon Engine Layout Matrix -->
+            <div class="flex items-center gap-4">
+                
+                <!-- Instagram -->
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="p-2 rounded-full text-slate-400 bg-slate-50 hover:bg-rose-50 hover:text-rose-600 border border-slate-200/60 shadow-sm transition-all duration-200" title="Instagram">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                    </svg>
+                </a>
+
+                <!-- Snapchat -->
+                <a href="https://snapchat.com" target="_blank" rel="noopener noreferrer" class="p-2 rounded-full text-slate-400 bg-slate-50 hover:bg-amber-50 hover:text-amber-500 border border-slate-200/60 shadow-sm transition-all duration-200" title="Snapchat">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2c-.89 0-2.32.47-3.14 1.22-.56.51-.9 1.19-.9 2.05 0 1.25.43 1.94.8 2.37-.3.12-.55.33-.7.62-.23.46-.14 1.11.23 1.63.14.2.33.37.54.5-.1.35-.14.73-.11 1.13.06.84.44 1.54.91 1.93-.15.08-.29.18-.4.32-.41.5-.23 1.48.55 1.76.32.11.66.13.98.05.47.58 1.28.91 2.18.91s1.71-.33 2.18-.91c.32.08.66.06.98-.05.78-.28.96-1.26.55-1.76-.11-.14-.25-.24-.4-.32.47-.39.85-1.09.91-1.93.03-.4-.01-.78-.11-1.13.21-.13.4-.3.54-.5.37-.52.46-1.17.23-1.63-.15-.29-.4-.5-.7-.62.37-.43.8-1.12.8-2.37 0-.86-.34-1.54-.9-2.05C14.32 2.47 12.89 2 12 2z"/>
+                    </svg>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="p-2 rounded-full text-slate-400 bg-slate-50 hover:bg-slate-950 hover:text-white border border-slate-200/60 shadow-sm transition-all duration-200" title="GitHub">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.138 20.161 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+                    </svg>
+                </a>
+
+                <!-- X / Twitter -->
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="p-2 rounded-full text-slate-400 bg-slate-50 hover:bg-slate-100 hover:text-slate-950 border border-slate-200/60 shadow-sm transition-all duration-200" title="X (Twitter)">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="p-2 rounded-full text-slate-400 bg-slate-50 hover:bg-sky-50 hover:text-sky-700 border border-slate-200/60 shadow-sm transition-all duration-200" title="LinkedIn">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+
+                <!-- YouTube -->
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="p-2 rounded-full text-slate-400 bg-slate-50 hover:bg-rose-100 hover:text-rose-600 border border-slate-200/60 shadow-sm transition-all duration-200" title="YouTube">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                </a>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

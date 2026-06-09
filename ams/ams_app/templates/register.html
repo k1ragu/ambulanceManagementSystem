@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Create Account | RescueLink AMS{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto my-12 px-4">
+    
+    <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm space-y-6 relative overflow-hidden">
+        
+        <div class="text-center pb-4 border-b border-slate-100 space-y-2">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-50 border border-sky-100 text-[10px] font-black uppercase tracking-wider text-sky-700 mx-auto">
+                🩺 Secure Account Node
+            </div>
+            <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Create <span class="text-sky-600">Account</span></h2>
+            <p class="text-[11px] text-slate-400 font-medium">Please fill in your details below to register.</p>
+        </div>
+
+        {% if form.errors %}
+        <div class="bg-rose-50 border border-rose-200 text-rose-800 text-[11px] font-semibold rounded-xl p-4 space-y-1">
+            <p class="font-bold text-center">Registration Blocked:</p>
+            <ul class="list-disc list-inside text-[10px] text-left text-rose-700 opacity-90 space-y-0.5">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <form method="POST" class="space-y-4">
+            {% csrf_token %}
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-1">
+                    <label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block">First Name</label>
+                    <input type="text" name="first_name" value="{{ form.first_name.value|default:'' }}" placeholder="John" required autocomplete="given-name"
+                        class="w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 font-medium focus:outline-none focus:border-sky-500 focus:bg-white transition">
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block">Last Name</label>
+                    <input type="text" name="last_name" value="{{ form.last_name.value|default:'' }}" placeholder="Doe" required autocomplete="family-name"
+                        class="w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 font-medium focus:outline-none focus:border-sky-500 focus:bg-white transition">
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block">Username</label>
+                <input type="text" name="username" value="{{ form.username.value|default:'' }}" placeholder="e.g. john_doe" required autocomplete="username"
+                    class="w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 font-medium focus:outline-none focus:border-sky-500 focus:bg-white transition">
+            </div>
+
+            <div class="space-y-1">
+                <label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block">Email Address</label>
+                <input type="email" name="email" value="{{ form.email.value|default:'' }}" placeholder="e.g. john@example.com" required autocomplete="email"
+                    class="w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 font-medium focus:outline-none focus:border-sky-500 focus:bg-white transition">
+            </div>
+
+            <div class="space-y-1">
+                <label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block">Password</label>
+                <input type="password" name="password1" placeholder="Enter password" required autocomplete="new-password"
+                    class="w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 font-mono focus:outline-none focus:border-sky-500 focus:bg-white transition">
+            </div>
+
+            <div class="space-y-1">
+                <label class="text-[10px] font-black uppercase tracking-wider text-slate-500 block">Confirm Password</label>
+                <input type="password" name="password2" placeholder="Re-enter password" required autocomplete="new-password"
+                    class="w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 font-mono focus:outline-none focus:border-sky-500 focus:bg-white transition">
+            </div>
+
+            <button type="submit" 
+                class="w-full py-3.5 rounded-xl bg-slate-900 text-white font-bold text-xs uppercase tracking-widest hover:bg-slate-800 transition shadow-md shadow-slate-950/10">
+                Register Account
+            </button>
+        </form>
+
+        <div class="pt-4 border-t border-slate-100 text-center">
+            <p class="text-xs text-slate-500">
+                Already have an account? 
+                <a href="{% url 'login' %}" class="font-bold text-sky-600 hover:text-sky-700 hover:underline pl-0.5">Log In →</a>
+            </p>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
