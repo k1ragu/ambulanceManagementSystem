@@ -45,7 +45,7 @@ def get_access_token():
 def stk_push(
     phone_number,
     amount,
-    account_reference="Pay Up Big Boy",
+    account_reference="Your Mpesa Has Been Used To Donate To Ambulance Service",
     transaction_desc="Ambulance Donation"
 ):
 

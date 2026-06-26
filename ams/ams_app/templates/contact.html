@@ -27,15 +27,15 @@
                     
                     <!-- App Status Header Top Bar -->
                     <div class="flex justify-between items-center bg-white p-2 rounded-xl border border-slate-200 shadow-sm">
-                        <span class="text-[9px] font-black tracking-tight text-emerald-600 flex items-center gap-1">
+                        <span class="text-[9px] font-black tracking-tight text-sky-600 flex items-center gap-1">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> RESCUELINK
                         </span>
-                        <span class="text-[8px] bg-slate-900 text-white rounded px-1.5 py-0.5 font-bold">AMS CORE v1.0</span>
+                        <span class="text-[8px] bg-slate-900 text-white rounded px-1.5 py-0.5 font-bold">AmbulanceMS 🦉</span>
                     </div>
 
                     <!-- App Home Hero Banner -->
                     <div class="bg-gradient-to-br from-slate-950 to-emerald-950 text-white p-4 rounded-2xl relative overflow-hidden space-y-1.5">
-                        <div class="text-[8px] uppercase tracking-widest text-emerald-400 font-bold">Emergency Dispatch</div>
+                        <div class="text-[8px] uppercase tracking-widest text-sky-400 font-bold">Emergency Dispatch</div>
                         <h2 class="text-xs font-black leading-tight">Optimizing Ambulance Triage Matrix</h2>
                         <div class="w-10 h-0.5 bg-emerald-500 my-1"></div>
                         <p class="text-[8px] text-slate-400 leading-normal">Real-time telemetry and clinical data pipes routing directly to localized hospital hubs.</p>
@@ -45,11 +45,11 @@
                     <div class="grid grid-cols-2 gap-2">
                         <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 shadow-sm text-center">
                             <div class="text-[14px] font-black text-slate-900">42</div>
-                            <div class="text-[8px] text-slate-400 font-bold uppercase tracking-wide">Active Fleet</div>
+                            <div class="text-[8px] text-slate-400 font-bold uppercase tracking-wide">Available Ambulances</div>
                         </div>
                         <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 shadow-sm text-center">
-                            <div class="text-[14px] font-black text-emerald-600">0.8s</div>
-                            <div class="text-[8px] text-slate-400 font-bold uppercase tracking-wide">Sync Latency</div>
+                            <div class="text-[14px] font-black text-emerald-600">13s</div>
+                            <div class="text-[8px] text-slate-400 font-bold uppercase tracking-wide">Average Response Time</div>
                         </div>
                     </div>
 
@@ -62,8 +62,8 @@
                             <div class="flex items-center gap-2">
                                 <div class="w-6 h-6 bg-emerald-50 rounded-lg flex items-center justify-center text-xs border border-emerald-100">🏥</div>
                                 <div>
-                                    <div class="text-[9px] font-bold text-slate-800">Central Trauma Hub</div>
-                                    <div class="text-[7px] text-slate-400">Metropolis Center • Zone A</div>
+                                    <div class="text-[9px] font-bold text-slate-800">Kenyatta National Hospital</div>
+                                    <div class="text-[7px] text-slate-400">Nairobi • Zone A</div>
                                 </div>
                             </div>
                             <span class="text-[7px] bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded font-black border border-emerald-100">STABLE</span>
@@ -74,8 +74,8 @@
                             <div class="flex items-center gap-2">
                                 <div class="w-6 h-6 bg-amber-50 rounded-lg flex items-center justify-center text-xs border border-amber-100">🚑</div>
                                 <div>
-                                    <div class="text-[9px] font-bold text-slate-800">Unit-12 Triage Log</div>
-                                    <div class="text-[7px] text-slate-400">En-Route • Cardiac Priority</div>
+                                    <div class="text-[9px] font-bold text-slate-800">MP SHAH Hospital</div>
+                                    <div class="text-[7px] text-slate-400">Private Hospital • Cardiac Priority</div>
                                 </div>
                             </div>
                             <span class="text-[7px] bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded font-black border border-amber-100">TRANSIT</span>
@@ -106,7 +106,7 @@
                 <h1 class="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
                     System  <span class="text-sky-600">Support Desk</span>
                 </h1>
-                <p class="mt-1.5 text-xs text-slate-500 max-w-md leading-relaxed">
+                <p class="mt-1.5 text-xs text-slate-500 max-w-md leading-relaxed text-center lg:text-left">
                     Submit active operational logs, hardware tickets, or registry inquiries directly to our administrative dashboard ledger.
                 </p>
             </div>
@@ -146,45 +146,45 @@
                         <!-- Twin Input Rows -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div class="space-y-1">
-                                <label for="name" class="block text-[10px] font-black uppercase tracking-wider text-dark ml-0.5">Full Identity</label>
+                                <label for="name" class="block text-[10px] font-black uppercase tracking-wider text-dark ml-0.5">Full Government Name</label>
                                 <input type="text" name="name" id="name" required
                                     class="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all placeholder:text-slate-300"
-                                    placeholder="Dr. Jordan Walker">
+                                    placeholder="Dr. Trevon Maina Kiragu">
                             </div>
                             
                             <div class="space-y-1">
-                                <label for="email" class="block text-[10px] font-black uppercase tracking-wider text-dark ml-0.5">Secure Email</label>
+                                <label for="email" class="block text-[10px] font-black uppercase tracking-wider text-dark ml-0.5">Email Address</label>
                                 <input type="email" name="email" id="email" required
                                     class="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all placeholder:text-slate-300"
-                                    placeholder="j.walker@hospital.org">
+                                    placeholder="trevonmaina@gmail.com">
                             </div>
                         </div>
 
                         <!-- Subject -->
                         <div class="space-y-1">
-                            <label for="subject" class="block text-[10px] font-black uppercase tracking-wider text-dark ml-0.5">Department Classification</label>
+                            <label for="subject" class="block text-[10px] font-black uppercase tracking-wider text-dark ml-0.5">Level</label>
                             <input type="text" name="subject" id="subject" required
                                 class="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all placeholder:text-slate-300"
-                                placeholder="e.g., Fleet Logistics, System Bug, Admin Clearance">
+                                placeholder="Level 1 - Critical Dispatch Issue, etc.">
                         </div>
 
                         <!-- Textarea Area -->
                         <div class="space-y-1">
-                            <label for="message" class="block text-[10px] font-black uppercase tracking-wider text-dark ml-0.5">Case Notes / Description</label>
+                            <label for="message" class="block text-[10px] font-black uppercase tracking-wider text-dark ml-0.5">Description</label>
                             <textarea name="message" id="message" rows="4" required
                                 class="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all placeholder:text-slate-300 resize-none"
-                                placeholder="Detail logs or structural notes here..."></textarea>
+                                placeholder="tell us what you need help with..."></textarea>
                         </div>
 
                         <!-- Centered Form Controls Submits -->
                         <div class="pt-2 flex flex-col items-center">
                             <button type="submit" 
                                 class="w-full sm:w-auto min-w-[180px] bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-full py-2.5 px-6 text-xs font-black uppercase tracking-widest focus:outline-none focus:ring-4 focus:ring-emerald-500/10 active:scale-[0.99] transition-all shadow-md shadow-emerald-600/5">
-                                Transmit Records ⚕️
+                                CONTACT US!
                             </button>
                             
                             <span class="text-[9px] text-slate-400 font-bold mt-4 text-center block tracking-wide">
-                                🔒 PRIVACY ADVISORY: ENCRYPTED DATA TRANSFER TUNNEL ACTIVE TO DJANGO ADMIN DB.
+                                🔒YOUR PRIVACY IS IMPORTANT TO US
                             </span>
                         </div>
                     </form>

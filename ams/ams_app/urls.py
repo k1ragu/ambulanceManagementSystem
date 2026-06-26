@@ -8,6 +8,7 @@ urlpatterns = [
     path('about/', views.about, name='about'),
     path('services/', views.services, name='services'),
     path('contact/', views.contact, name='contact'),
+    path('location/', views.location_view, name='location'),
 
     # Authentication
     path('login/', views.login_user, name='login'),
